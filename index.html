@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Ventas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1311);--ink:light-dark(#14201d,#e7efea);--soft:light-dark(#4f5e59,#a6b6b0);--line:light-dark(#dde5e1,#22302c);--panel:light-dark(#f2f7f4,#111c19);--verde:light-dark(#00463c,#00362e);--lima:#e6f5c8;--coral:light-dark(#d9442c,#ff8a76);--marca:light-dark(#00463c,#9fd8b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,56px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--verde);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pre{color:var(--lima);font-weight:600;margin-bottom:14px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:18px 0 22px;color:#eef6f1}
+.datos{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.datos li{border:1px solid rgba(230,245,200,.45);color:var(--lima);border-radius:999px;padding:6px 14px;font-size:14px}
+.mock{background:light-dark(#fff,#0f1a17);color:var(--ink);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.mock header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding:16px 18px;border-bottom:1px solid var(--line)}
+.mock header b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}
+.mock header span{color:var(--soft);font-size:13px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+.mock td{font-size:15px}
+.mock td small{display:block;color:var(--soft);font-size:13px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.max{font-weight:600;color:var(--marca)}
+.pts{min-width:120px}
+.barra{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:4px}
+.barra i{display:block;height:100%;background:var(--marca)}
+.mal .barra i{background:var(--coral)}
+.mal .pts small{color:var(--coral)}
+.nota{color:var(--soft);font-size:13px;padding:10px 18px;border-top:1px solid var(--line);margin:0}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:28px;border-top:3px solid var(--marca)}
+.pasos div{padding:18px 18px 4px 0}
+.pasos p{color:var(--soft);font-size:16px}
+.gris{background:var(--panel)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,56px)}
+.lista{list-style:none;padding:0;margin:16px 0 0}
+.lista li{padding:12px 0;border-top:1px solid var(--line)}
+.lista li:last-child{border-bottom:1px solid var(--line)}
+.lista b{display:block}
+.lista span{color:var(--soft)}
+.api td:first-child{font-weight:600;width:38%}
+.api td:last-child{color:var(--soft)}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.mock td{font-size:14px}th,td{padding:9px 10px}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="in">
+    <div>
+      <p class="pre">Herramienta interna para vender en Mercado Libre</p>
+      <h1>Radar de Ventas</h1>
+      <p class="lead">Mira qué productos se están vendiendo en Mercado Libre Argentina y calcula, para cada uno, a qué precio se vende, cuánto se lleva Mercado Libre y cuánto se le puede pagar como máximo al proveedor.</p>
+      <ul class="datos">
+        <li>Solo lectura</li>
+        <li>Uso propio, un usuario</li>
+        <li>Mercado Libre Argentina</li>
+      </ul>
+    </div>
+
+    <figure class="mock" style="margin:0">
+      <header><b>Qué conviene vender</b><span>Mascotas · Belleza · Electrónica</span></header>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Producto</th><th class="num">Se vende a</th><th class="num">Pagale al proveedor hasta</th><th>Puntaje</th></tr></thead>
+          <tbody>
+            <tr><td>Comedero automático para gatos 4 L<small>#1 en más vendidos · se busca mucho</small></td><td class="num">$ 30.000</td><td class="num max">$ 18.600</td><td class="pts"><div class="barra"><i style="width:92%"></i></div>92<small>2 vendedores</small></td></tr>
+            <tr><td>Fuente de agua para mascotas 2,5 L<small>#2 en más vendidos</small></td><td class="num">$ 24.500</td><td class="num max">$ 15.190</td><td class="pts"><div class="barra"><i style="width:84%"></i></div>84<small>6 vendedores</small></td></tr>
+            <tr><td>Organizador de maquillaje giratorio<small>#3 en más vendidos</small></td><td class="num">$ 18.900</td><td class="num max">$ 11.718</td><td class="pts"><div class="barra"><i style="width:71%"></i></div>71<small>9 vendedores</small></td></tr>
+            <tr class="mal"><td>Auriculares bluetooth con estuche<small>#4 en más vendidos</small></td><td class="num">$ 18.900</td><td class="num max">$ 11.718</td><td class="pts"><div class="barra"><i style="width:38%"></i></div>38<small>mucha competencia</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="nota">Datos de ejemplo. El informe real se arma con los datos del día.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Cómo funciona</h2>
+    <p>Corre en la computadora de quien la usa, cuando esa persona lo pide. No queda nada funcionando de fondo.</p>
+    <div class="pasos">
+      <div><h3>Elige categorías</h3><p>Las que el vendedor quiere revisar, con o sin sus subcategorías.</p></div>
+      <div><h3>Lee lo que se vende</h3><p>Los más vendidos de cada categoría y lo que más se busca.</p></div>
+      <div><h3>Mira la competencia</h3><p>El precio de cada producto y cuántos vendedores lo ofrecen.</p></div>
+      <div><h3>Calcula el margen</h3><p>Resta la comisión de venta y el envío, y da el costo máximo para ganar el margen elegido.</p></div>
+      <div><h3>Arma el informe</h3><p>Una página y una planilla, ordenadas por puntaje, guardadas en la misma computadora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gris">
+  <div class="in dos">
+    <div>
+      <h2>Qué consulta de Mercado Libre</h2>
+      <p>Todo con permiso de lectura, a través de la API oficial.</p>
+      <div class="scroll">
+        <table class="api">
+          <tbody>
+            <tr><td>Categorías</td><td>Para saber qué secciones revisar.</td></tr>
+            <tr><td>Más vendidos por categoría</td><td>Para ver qué se está vendiendo.</td></tr>
+            <tr><td>Tendencias de búsqueda</td><td>Para ver qué busca la gente.</td></tr>
+            <tr><td>Productos y sus publicaciones</td><td>Para conocer el precio y cuántos vendedores compiten.</td></tr>
+            <tr><td>Costos por vender</td><td>Para calcular la comisión según el precio y la categoría.</td></tr>
+            <tr><td>Usuario conectado</td><td>Solo para confirmar que la conexión funciona.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Qué no hace</h2>
+      <ul class="lista">
+        <li><b>No publica, no compra ni modifica nada</b><span>No tiene permiso de escritura.</span></li>
+        <li><b>No ve datos de compradores</b><span>No consulta ventas, mensajes ni datos personales de nadie.</span></li>
+        <li><b>No comparte la información</b><span>Los informes quedan como archivos en la computadora del usuario.</span></li>
+        <li><b>No guarda nada en servidores propios</b><span>No hay base de datos externa. Las claves de la app y el acceso quedan solo en esa computadora.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">Radar de Ventas · herramienta de uso propio para vender en Mercado Libre Argentina.</div>
+</footer>
+
+</body>
+</html>
